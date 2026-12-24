@@ -33,7 +33,7 @@
 
       <!-- Name form -->
       <div class="name-form" id="nameForm">
-        <label class="name-label" for="nameInput">Who should we address this to?</label>
+        <label class="name-label" for="nameInput">Who do we address this to?</label>
         <div class="name-row">
           <input
             id="nameInput"
@@ -45,7 +45,7 @@
             spellcheck="false"
           />
           <button class="name-btn" id="nameBtn" aria-label="Seal envelope">
-            <span>Seal it</span> 🎄
+            <span>Seal it</span> 
           </button>
         </div>
         <p class="name-error hidden" id="nameError">Please enter your name first!</p>
@@ -55,9 +55,10 @@
       <div class="env-card hidden" id="envCard" role="button" tabindex="0" aria-label="Open Christmas card">
         <div class="env-body">
           <div class="env-flap"></div>
+          <div class="env-crease"></div>
           <div class="env-ribbon-h"></div>
           <div class="env-ribbon-v"></div>
-          <div class="env-seal">🎄</div>
+          <div class="env-seal"></div>
           <!-- recipient tag on envelope -->
           <div class="env-tag" id="envTag">
             <span class="env-tag-to">To:</span>
@@ -84,7 +85,7 @@
         <p class="letter-from">from Sarrick</p>
       </header>
 
-      <div class="divider" aria-hidden="true"><span>🎁</span></div>
+      <div class="divider" aria-hidden="true"><span>Si Santa Clause</span></div>
 
       <!-- Sentences revealed one tap at a time -->
       <div class="letter-body" id="letterBody">
@@ -122,14 +123,30 @@
        PAGE 4 — Full-screen video
   ════════════════════════════ -->
   <div class="page page-video hidden" id="pageVideo">
-    <video
-      id="bgVideo"
-      class="full-video"
-      src="assets/chestnuts.mp4"
-      playsinline
-      preload="auto"
-      aria-label="Chestnuts Christmas video"
-    ></video>
+
+    <!-- Bouquet flowers around the video -->
+    <div class="bouquet" id="bouquet">
+      <!-- flowers injected by script.js -->
+    </div>
+
+    <!-- Video blooms open like a flower -->
+    <div class="video-bloom" id="videoBloom">
+      <div class="petal-mask petal-mask--1"></div>
+      <div class="petal-mask petal-mask--2"></div>
+      <div class="petal-mask petal-mask--3"></div>
+      <div class="petal-mask petal-mask--4"></div>
+      <div class="petal-mask petal-mask--5"></div>
+      <div class="petal-mask petal-mask--6"></div>
+      <video
+        id="bgVideo"
+        class="full-video"
+        src="assets/chestnuts.mp4"
+        playsinline
+        preload="auto"
+        aria-label="Chestnuts Christmas video"
+      ></video>
+    </div>
+
     <button class="mute-btn" id="muteBtn" aria-label="Toggle sound">🔊</button>
   </div>
 
