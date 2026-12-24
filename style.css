@@ -1,8 +1,4 @@
-/* =====================================================
-   CHRISTMAS GREETING — style.css
-   ─────────────────────────────
-   Change just these two lines to retheme everything:
-===================================================== */
+
 :root {
   --color-primary:  #b22222;   /* deep Christmas red  */
   --color-accent:   #c9a227;   /* warm gold           */
@@ -39,6 +35,19 @@ body {
   background: var(--color-sky);
   color: #fff;
   overflow-x: hidden;
+}
+
+/* ── Tap sparkles ── */
+.tap-sparkle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999;
+  transform: translate(-50%, -50%);
+}
+@keyframes sparkleOut {
+  0%   { opacity: 1;  transform: translate(calc(-50% + 0px),  calc(-50% + 0px))  scale(1); }
+  100% { opacity: 0;  transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); }
 }
 
 /* ── Utility ── */
@@ -173,11 +182,161 @@ body {
   background: #000;
 }
 
+/* ── Video bloom container ── */
+.video-bloom {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
 .full-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  z-index: 1;
+}
+
+/* Six petal-shaped masks that retract outward to reveal the video */
+.petal-mask {
+  position: absolute;
+  z-index: 2;
+  background: #07111f;
+  transform-origin: center center;
+  animation: petalOpen 1.6s cubic-bezier(.4, 0, .2, 1) forwards;
+}
+
+/* Each petal is a tall ellipse rotated around the centre */
+.petal-mask--1,
+.petal-mask--2,
+.petal-mask--3,
+.petal-mask--4,
+.petal-mask--5,
+.petal-mask--6 {
+  width: 60vw;
+  height: 120vh;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  margin-left: -30vw;
+  margin-top: -60vh;
+}
+
+.petal-mask--1 { transform: rotate(0deg);   animation-delay: 0s; }
+.petal-mask--2 { transform: rotate(60deg);  animation-delay: .05s; }
+.petal-mask--3 { transform: rotate(120deg); animation-delay: .1s; }
+.petal-mask--4 { transform: rotate(180deg); animation-delay: .05s; }
+.petal-mask--5 { transform: rotate(240deg); animation-delay: .1s; }
+.petal-mask--6 { transform: rotate(300deg); animation-delay: 0s; }
+
+@keyframes petalOpen {
+  0%   { transform: rotate(var(--r, 0deg)) scaleX(1)   scaleY(1);   opacity: 1; }
+  60%  { opacity: 1; }
+  100% { transform: rotate(var(--r, 0deg)) scaleX(2.5) scaleY(2.5); opacity: 0; }
+}
+
+.petal-mask--1 { --r: 0deg; }
+.petal-mask--2 { --r: 60deg; }
+.petal-mask--3 { --r: 120deg; }
+.petal-mask--4 { --r: 180deg; }
+.petal-mask--5 { --r: 240deg; }
+.petal-mask--6 { --r: 300deg; }
+
+/* ── Bouquet flowers ── */
+.bouquet {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.flower {
+  position: absolute;
+  transform-origin: bottom center;
+  animation: stemGrow var(--grow-dur, 1.2s) cubic-bezier(.34,1.4,.64,1) forwards;
+  animation-delay: var(--grow-delay, 0s);
+  opacity: 0;
+}
+
+@keyframes stemGrow {
+  0%   { opacity: 0; transform: translateY(60px) scale(.3); }
+  100% { opacity: 1; transform: translateY(0)    scale(1);  }
+}
+
+/* stem */
+.flower-stem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: var(--stem-h, 60px);
+  background: linear-gradient(to top, #2d6e2d, #4CAF50);
+  border-radius: 3px;
+}
+
+/* leaves */
+.flower-leaf {
+  position: absolute;
+  bottom: var(--leaf-b, 20px);
+  width: 18px;
+  height: 10px;
+  background: #4CAF50;
+  border-radius: 50% 0 50% 0;
+}
+.flower-leaf--l {
+  left: calc(50% - 18px);
+  transform: rotate(-30deg);
+}
+.flower-leaf--r {
+  left: 50%;
+  transform: rotate(30deg) scaleX(-1);
+}
+
+/* petals container */
+.flower-head {
+  position: absolute;
+  bottom: var(--stem-h, 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--head-size, 44px);
+  height: var(--head-size, 44px);
+}
+
+/* individual petals */
+.flower-petal {
+  position: absolute;
+  width: 55%;
+  height: 55%;
+  border-radius: 50% 50% 0 50%;
+  background: var(--petal-color, #ff6b6b);
+  transform-origin: bottom right;
+  animation: petalBloom var(--bloom-dur, 1s) cubic-bezier(.34,1.5,.64,1) forwards;
+  animation-delay: var(--bloom-delay, 0s);
+  transform: rotate(var(--petal-rot)) scale(0);
+  opacity: .9;
+  box-shadow: 0 0 8px var(--petal-glow, rgba(255,100,100,.4));
+}
+
+@keyframes petalBloom {
+  0%   { transform: rotate(var(--petal-rot)) scale(0);   }
+  100% { transform: rotate(var(--petal-rot)) scale(1);   }
+}
+
+/* flower centre */
+.flower-centre {
+  position: absolute;
+  inset: 25%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 38%, #fff176, #f9a825);
+  box-shadow: 0 0 10px rgba(255,210,0,.6);
+  animation: petalBloom var(--bloom-dur, 1s) cubic-bezier(.34,1.5,.64,1) forwards;
+  animation-delay: calc(var(--bloom-delay, 0s) + .1s);
+  transform: scale(0);
+  z-index: 2;
 }
 
 /* =====================================================
@@ -298,106 +457,192 @@ body {
   50%      { transform: translateY(-14px); }
 }
 
+/* ── Envelope body ── */
 .env-body {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 2;
-  border-radius: 16px;
-  background: linear-gradient(155deg, var(--color-primary-light) 0%, var(--color-primary-dark) 100%);
+  border-radius: 4px;
+  background: linear-gradient(155deg, #c0392b 0%, #7a1515 100%);
   overflow: hidden;
-  box-shadow: var(--shadow-envelope);
+  box-shadow:
+    0 28px 80px rgba(0,0,0,.65),
+    0 0 0 1px rgba(180,40,40,.6),
+    0 0 40px rgba(200,40,40,.3),
+    inset 0 1px 0 rgba(255,255,255,.15);
 }
 
-/* side fold shading */
-.env-body::before,
+/* ── Bottom-left fold triangle ── */
+.env-body::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 200px 250px;
+  border-color: transparent transparent #9b2020 transparent;
+  z-index: 1;
+}
+
+/* ── Bottom-right fold triangle ── */
 .env-body::after {
   content: '';
   position: absolute;
   bottom: 0;
-  width: 50%;
-  height: 60%;
-  pointer-events: none;
-}
-.env-body::before {
-  left: 0;
-  background: linear-gradient(to bottom right, transparent 50%, rgba(0,0,0,.18) 50%);
-}
-.env-body::after {
   right: 0;
-  background: linear-gradient(to bottom left, transparent 50%, rgba(0,0,0,.18) 50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 200px 250px 0 0;
+  border-color: #8b1a1a transparent transparent transparent;
+  z-index: 1;
 }
 
-/* top flap */
+/* ── Top flap (triangle pointing down) ── */
 .env-flap {
   position: absolute;
-  inset: 0;
-  clip-path: polygon(0 0, 100% 0, 50% 52%);
-  background: linear-gradient(165deg, var(--color-primary-light) 0%, var(--color-primary-dark) 100%);
-  border-radius: 16px 16px 0 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
   z-index: 2;
+  pointer-events: none;
+}
+.env-flap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 170px 250px 0 0;
+  border-color: #d44040 transparent transparent transparent;
 }
 .env-flap::after {
   content: '';
   position: absolute;
-  inset: 0;
-  clip-path: polygon(0 0, 100% 0, 50% 52%);
-  background: linear-gradient(155deg, rgba(255,255,255,.13) 0%, transparent 55%);
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 170px 0 0 250px;
+  border-color: #c03030 transparent transparent transparent;
 }
 
-/* ribbon */
+/* ── Centre crease line ── */
+.env-crease {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 55%;
+  background: linear-gradient(to bottom, rgba(255,255,255,.12), transparent);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ── Wax seal — pure CSS, no emoji ── */
+.env-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(54px, 12vw, 72px);
+  height: clamp(54px, 12vw, 72px);
+  z-index: 10;
+}
+
+/* seal disc */
+.env-seal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #f9e04b, #c9a227, #8a6800);
+  box-shadow:
+    0 4px 18px rgba(0,0,0,.55),
+    0 0 0 3px rgba(200,160,40,.5),
+    0 0 16px rgba(200,160,40,.4),
+    inset 0 2px 4px rgba(255,255,255,.3),
+    inset 0 -2px 4px rgba(0,0,0,.3);
+}
+
+/* seal letter "S" */
+.env-seal::after {
+  content: 'S';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+  font-weight: 400;
+  color: rgba(90,50,0,.85);
+  text-shadow: 0 1px 2px rgba(255,220,100,.4);
+  line-height: 1;
+}
+
+/* ── Ribbon ── */
 .env-ribbon-h,
 .env-ribbon-v {
   position: absolute;
   background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light), var(--color-accent));
-  border-radius: 3px;
-  z-index: 1;
+  border-radius: 2px;
+  z-index: 4;
+  opacity: 0;
 }
-.env-ribbon-h { top: 50%; left: 0; right: 0; height: 3px; transform: translateY(-50%); }
-.env-ribbon-v { left: 50%; top: 0; bottom: 0; width: 3px; transform: translateX(-50%); }
+.env-ribbon-h { top: 50%; left: 0; right: 0; height: 2px; transform: translateY(-50%); }
+.env-ribbon-v { left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); }
 
-/* wax seal */
-.env-seal {
-  position: absolute;
-  top: 46%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(50px, 11vw, 68px);
-  height: clamp(50px, 11vw, 68px);
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 36%, #f9e04b, #e08c0a, #9b2335);
-  border: 2.5px solid rgba(255,220,100,.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(1.2rem, 3vw, 1.75rem);
-  box-shadow: 0 4px 20px rgba(0,0,0,.55), inset 0 2px 4px rgba(255,255,255,.25);
-  z-index: 3;
-}
-
-/* recipient tag on envelope */
+/* ── Recipient tag ── */
 .env-tag {
   position: absolute;
-  bottom: 14%;
+  bottom: 12%;
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
-  z-index: 3;
+  z-index: 5;
 }
 .env-tag-to {
   display: block;
-  font-size: clamp(.6rem, 1.5vw, .72rem);
+  font-size: clamp(.55rem, 1.4vw, .68rem);
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
   color: rgba(255,255,255,.5);
   margin-bottom: 2px;
+  font-family: var(--font-sans);
 }
 .env-tag-name {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 4vw, 1.8rem);
-  color: rgba(255,255,255,.92);
-  text-shadow: 0 2px 8px rgba(0,0,0,.4);
+  font-size: clamp(1.1rem, 3.5vw, 1.7rem);
+  color: #fff;
   line-height: 1;
+  text-shadow:
+    0 0 10px rgba(255,220,100,.9),
+    0 0 25px rgba(255,180,50,.7),
+    0 0 50px rgba(255,120,0,.4);
+  animation: nameGlow 2.5s ease-in-out infinite alternate;
+}
+@keyframes nameGlow {
+  from {
+    text-shadow:
+      0 0 8px  rgba(255,220,100,.8),
+      0 0 20px rgba(255,180,50,.6),
+      0 0 40px rgba(255,120,0,.3);
+  }
+  to {
+    text-shadow:
+      0 0 14px rgba(255,230,120,1),
+      0 0 35px rgba(255,200,80,.9),
+      0 0 65px rgba(255,140,20,.6),
+      0 0 90px rgba(255,80,0,.3);
+  }
 }
 
 /* click hint */
@@ -421,12 +666,16 @@ body {
 .letter {
   position: relative;
   width: min(580px, 92vw);
-  background: linear-gradient(165deg, var(--color-parchment), #fff9ec, var(--color-parchment));
+  background: linear-gradient(160deg, #1a3d1a 0%, #0f2a0f 50%, #1a3d1a 100%);
   border-radius: 14px;
   padding: clamp(28px, 5vw, 48px) clamp(24px, 5vw, 48px) clamp(24px, 4vw, 40px);
-  color: var(--color-ink);
+  color: #f5ede0;
   overflow: hidden;
-  box-shadow: var(--shadow-letter);
+  box-shadow:
+    0 32px 90px rgba(0,0,0,.7),
+    0 0 0 3px #8b1a1a,
+    0 0 0 6px #2d6e2d,
+    0 0 40px rgba(139,26,26,.4);
   animation: letterIn .65s cubic-bezier(.34,1.5,.64,1) both;
   cursor: pointer;
 }
@@ -435,24 +684,27 @@ body {
   to   { opacity: 1; transform: translateY(0)    scale(1);   }
 }
 
-/* lined paper */
+/* subtle pattern overlay */
 .letter::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
-    transparent, transparent 28px,
-    rgba(190,150,80,.09) 28px, rgba(190,150,80,.09) 29px
-  );
+  background:
+    repeating-linear-gradient(
+      transparent, transparent 28px,
+      rgba(255,255,255,.03) 28px, rgba(255,255,255,.03) 29px
+    );
   pointer-events: none;
 }
-/* inner gold frame */
+
+/* red inner border frame */
 .letter::after {
   content: '';
   position: absolute;
   inset: 10px;
-  border: 1px solid rgba(200,155,55,.2);
+  border: 1.5px solid rgba(200,50,50,.4);
   border-radius: 8px;
+  box-shadow: inset 0 0 20px rgba(0,0,0,.2);
   pointer-events: none;
 }
 
@@ -460,8 +712,8 @@ body {
   position: absolute;
   top: 11px;
   right: 15px;
-  font-size: 1.3rem;
-  opacity: .65;
+  font-size: 1.5rem;
+  opacity: .9;
   pointer-events: none;
 }
 
@@ -475,21 +727,23 @@ body {
 .stars-row {
   font-size: .85rem;
   letter-spacing: 6px;
-  color: var(--color-accent);
+  color: #e8c060;
   margin-bottom: 6px;
 }
 .title {
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 7vw, 3.2rem);
-  color: var(--color-primary);
+  color: #ff6b6b;
   line-height: 1.1;
-  text-shadow: 1px 2px 0 rgba(0,0,0,.07);
+  text-shadow:
+    0 0 20px rgba(255,80,80,.5),
+    1px 2px 0 rgba(0,0,0,.3);
 }
 .letter-from {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(.82rem, 2vw, .95rem);
-  color: var(--color-ink-muted);
+  color: #a8d5a2;
   margin-top: 4px;
 }
 
@@ -507,7 +761,7 @@ body {
   content: '';
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  background: linear-gradient(90deg, transparent, #c0392b, transparent);
 }
 .divider span { font-size: .95rem; }
 
@@ -523,7 +777,7 @@ body {
   font-style: italic;
   font-size: clamp(.92rem, 2.3vw, 1.12rem);
   line-height: 2;
-  color: var(--color-ink);
+  color: #f0e6d3;
   text-align: center;
   opacity: 0;
   transform: translateY(10px);
@@ -540,7 +794,7 @@ body {
   font-size: .75rem;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: rgba(38,20,10,.4);
+  color: rgba(168,213,162,.5);
   margin-top: 18px;
   position: relative;
   z-index: 1;
@@ -553,7 +807,7 @@ body {
   font-size: .75rem;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: rgba(38,20,10,.4);
+  color: rgba(168,213,162,.5);
   margin-top: 14px;
   position: relative;
   z-index: 1;
@@ -576,13 +830,14 @@ body {
 .love {
   font-family: var(--font-serif);
   font-size: .92rem;
-  color: var(--color-ink-muted);
+  color: #a8d5a2;
 }
 .name-sig {
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 4.5vw, 2.1rem);
-  color: var(--color-primary);
+  color: #ff6b6b;
   line-height: 1;
+  text-shadow: 0 0 15px rgba(255,80,80,.4);
 }
 .footer-emojis {
   font-size: .95rem;
@@ -596,8 +851,8 @@ body {
   display: block;
   width: 100%;
   background: transparent;
-  border: 1px solid rgba(38,20,10,.2);
-  color: var(--color-ink-muted);
+  border: 1px solid rgba(168,213,162,.3);
+  color: #a8d5a2;
   font-family: var(--font-sans);
   font-size: .78rem;
   text-transform: uppercase;
@@ -607,7 +862,7 @@ body {
   cursor: pointer;
   transition: border-color .2s, color .2s;
 }
-.btn-replay:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.btn-replay:hover { border-color: #ff6b6b; color: #ff6b6b; }
 
 /* =====================================================
    RESPONSIVE
