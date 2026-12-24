@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas from Sarrick!</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="bg-overlay"></div>
+
+  <!-- Background audio for letter -->
+  <audio id="letterAudio" src="assets/haveyourself.mp4" loop preload="auto"></audio>
+
+  <!-- Background -->
+  <div class="bg"></div>
+  <div class="stars" id="stars"></div>
+  <div class="snow"  id="snow"></div>
+  <canvas id="glitter"></canvas>
+
+  <!-- Mute toggle -->
+  <button class="mute-btn hidden" id="muteBtn" aria-label="Toggle sound">🔊</button>
+
+  <!-- ════════════════════════════
+       PAGE 1 — Name input + Envelope
+  ════════════════════════════ -->
+  <div class="page" id="pageEnvelope">
+    <div class="env-scene">
+
+      <!-- Name form -->
+      <div class="name-form" id="nameForm">
+        <label class="name-label" for="nameInput">Who should we address this to?</label>
+        <div class="name-row">
+          <input
+            id="nameInput"
+            class="name-input"
+            type="text"
+            placeholder="Enter your name…"
+            maxlength="32"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="name-btn" id="nameBtn" aria-label="Seal envelope">
+            <span>Seal it</span> 🎄
+          </button>
+        </div>
+        <p class="name-error hidden" id="nameError">Please enter your name first!</p>
+      </div>
+
+      <!-- Envelope (hidden until name submitted) -->
+      <div class="env-card hidden" id="envCard" role="button" tabindex="0" aria-label="Open Christmas card">
+        <div class="env-body">
+          <div class="env-flap"></div>
+          <div class="env-ribbon-h"></div>
+          <div class="env-ribbon-v"></div>
+          <div class="env-seal">🎄</div>
+          <!-- recipient tag on envelope -->
+          <div class="env-tag" id="envTag">
+            <span class="env-tag-to">To:</span>
+            <span class="env-tag-name" id="envTagName"></span>
+          </div>
+        </div>
+        <p class="env-label">✦ Tap to open ✦</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       PAGE 2 — Letter
+  ════════════════════════════ -->
+  <div class="page hidden" id="pageLetter">
+
+    <article class="letter" id="letter">
+      <span class="holly" aria-hidden="true">🍃🔴🍃</span>
+
+      <header class="letter-header">
+        <p class="stars-row" aria-hidden="true">★ &nbsp; ★ &nbsp; ★</p>
+        <h1 class="title" id="letterTitle">Merry Christmas!</h1>
+        <p class="letter-from">from Sarrick</p>
+      </header>
+
+      <div class="divider" aria-hidden="true"><span>🎁</span></div>
+
+      <!-- Sentences revealed one tap at a time -->
+      <div class="letter-body" id="letterBody">
+        <!-- lines injected by script.js -->
+      </div>
+
+      <p class="tap-hint" id="tapHint">Tap anywhere to continue…</p>
+
+      <!-- shown after all lines revealed -->
+      <footer class="letter-footer hidden" id="letterFooter">
+        <div class="divider"><span>🌟</span></div>
+        <div class="sig">
+          <span class="love">With love,</span>
+          <span class="name-sig">Sarrick</span>
+          <span class="footer-emojis" aria-hidden="true">🎄 🌟 🎄</span>
+        </div>
+        <p class="tap-hint-footer">Tap anywhere to continue…</p>
+      </footer>
+    </article>
+
+  </div>
+
+  <!-- ════════════════════════════
+       PAGE 3 — "But wait there's more"
+  ════════════════════════════ -->
+  <div class="page hidden" id="pageButWait">
+    <div class="butwait-wrap">
+      <p class="butwait-but">But wait…</p>
+      <h2 class="butwait-title">There's more! 🎁</h2>
+      <p class="butwait-hint">Tap to see what's next</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════
+       PAGE 4 — Full-screen video
+  ════════════════════════════ -->
+  <div class="page page-video hidden" id="pageVideo">
+    <video
+      id="bgVideo"
+      class="full-video"
+      src="assets/chestnuts.mp4"
+      playsinline
+      preload="auto"
+      aria-label="Chestnuts Christmas video"
+    ></video>
+    <button class="mute-btn" id="muteBtn" aria-label="Toggle sound">🔊</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
