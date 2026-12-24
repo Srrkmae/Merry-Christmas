@@ -1,3 +1,13 @@
+/* =====================================================
+   CHRISTMAS GREETING — script.js
+   ─────────────────────────────
+   Flow:
+   Page 1 → type name → sealed envelope
+   Page 2 → tap envelope → letter (tap per sentence)
+   Page 3 → all sentences done → tap footer → "But wait…"
+   Page 4 → tap → full-screen video plays with sound
+===================================================== */
+
 /* ── TAP SPARKLE ── */
 (function () {
   const COLORS = ['#ffe44d','#ff6b6b','#88ffaa','#ffffff','#ffd700','#ff69b4','#aef6ff'];
